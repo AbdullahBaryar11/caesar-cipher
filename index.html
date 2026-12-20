@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caesar Cipher - InfoSec Project</title>
+<style>
+body{font-family:Arial,sans-serif;background:#0f172a;color:#e2e8f0;margin:0;padding:20px}
+.container{max-width:800px;margin:auto}
+h1{text-align:center;color:#38bdf8}
+.card{background:#1e293b;padding:20px;border-radius:12px;margin:20px 0}
+textarea,input{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:none;font-size:16px;box-sizing:border-box}
+button{background:#38bdf8;color:#000;border:none;padding:12px 20px;border-radius:8px;font-size:16px;cursor:pointer;margin:5px 5px 5px 0;font-weight:bold}
+button:hover{background:#7dd3fc}
+#result{background:#020617;padding:15px;border-radius:8px;word-wrap:break-word;min-height:30px;font-size:18px}
+li{margin:8px 0;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Caesar Cipher</h1>
+<p style="text-align:center">Information Security Project</p>
+<div class="card">
+<h2>Encrypt / Decrypt Tool</h2>
+<label>Enter Text:</label>
+<textarea id="text" rows="3" placeholder="Type your message here...">HELLO WORLD</textarea>
+<label>Shift Key (1-25):</label>
+<input type="number" id="shift" value="3" min="1" max="25">
+<button onclick="processText(true)">Encrypt</button>
+<button onclick="processText(false)">Decrypt</button>
+<button onclick="bruteForce()">Brute Force Attack</button>
+<h3>Result:</h3>
+<div id="result">Result will appear here</div>
+</div>
+<div class="card">
+<h2>How It Works</h2>
+<p>Caesar Cipher is a substitution cipher. Each letter in the plaintext is shifted by a fixed number of positions in the alphabet. This shift number is the key.</p>
+<p><b>Encryption:</b> C = (P + K) mod 26</p>
+<p><b>Decryption:</b> P = (C - K) mod 26</p>
+<p>Example with key 3: A becomes D, B becomes E, HELLO becomes KHOOR.</p>
+<p>It is named after Julius Caesar, who used it to send secret military messages.</p>
+</div>
+<div class="card">
+<h2>Limitations and Drawbacks</h2>
+<ul>
+<li>Only 25 possible keys, so it is very weak.</li>
+<li>Same letter always becomes the same cipher letter.</li>
+<li>It does not hide letter patterns of the language.</li>
+<li>No protection if the key is known or guessed.</li>
+</ul>
+</div>
+<div class="card">
+<h2>Attacks</h2>
+<ul>
+<li><b>Brute Force Attack:</b> Try all 25 keys. One of them will give readable text. Try the Brute Force button above.</li>
+<li><b>Frequency Analysis:</b> In English, E is the most common letter. Finding the most common letter in ciphertext reveals the shift.</li>
+<li><b>Known-Plaintext Attack:</b> If attacker knows one plaintext and its ciphertext, the key is found by subtraction.</li>
+</ul>
+</div>
+<div class="card">
+<h2>Countermeasures</h2>
+<ul>
+<li>Use modern ciphers like AES instead of Caesar Cipher.</li>
+<li>Use a different shift for each letter, like Vigenere Cipher.</li>
+<li>Use long random keys and change keys frequently.</li>
+<li>Never use Caesar Cipher for real passwords or sensitive data.</li>
+</ul>
+</div>
+<div class="card">
+<h2>Real-Life Applications</h2>
+<ul>
+<li>ROT13, a variant with shift 13, is used to hide spoilers online.</li>
+<li>Used in puzzles, games and CTF challenges.</li>
+<li>Used for teaching basics of cryptography.</li>
+<li>Historically used by Julius Caesar for military communication.</li>
+</ul>
+</div>
+</div>
+<script>
+function caesar(text, shift){
+  return text.replace(/[a-zA-Z]/g, function(c){
+    let base = c <= 'Z' ? 65 : 97;
+    return String.fromCharCode((c.charCodeAt(0)-base+shift+26)%26+base);
+  });
+}
+function processText(encrypt){
+  let text=document.getElementById('text').value;
+  let shift=parseInt(document.getElementById('shift').value)||0;
+  if(!encrypt) shift=-shift;
+  document.getElementById('result').innerText=caesar(text,shift);
+}
+function bruteForce(){
+  let text=document.getElementById('text').value;
+  let output='';
+  for(let i=1;i<=25;i++){
+    output+='Key '+i+': '+caesar(text,-i)+'<br>';
+  }
+  document.getElementById('result').innerHTML=output;
+}
+</script>
+</body>
+</html>
